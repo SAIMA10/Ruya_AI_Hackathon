@@ -1,0 +1,17 @@
+{
+  "student_123": {
+    "id": "student_123",
+    "name": "Demo Student",
+    "skill_levels": {
+      "python_basics": 0.6,
+      "algorithms": 0.3
+    },
+    "learning_style": "visual",
+    "interaction_history": [],
+    "performance_metrics": {
+      "avg_accuracy": 0.65,
+      "topics_mastered": ["variables"],
+      "topics_struggling": ["loops"]
+    }
+  }
+}
