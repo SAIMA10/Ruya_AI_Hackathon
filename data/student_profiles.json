@@ -1,7 +1,7 @@
 {
   "student_123": {
-    "id": "student_123",
-    "name": "Demo Student",
+    "id": "1",
+    "name": "Saima",
     "skill_levels": {
       "python_basics": 0.6,
       "algorithms": 0.3
