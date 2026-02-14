@@ -10,11 +10,11 @@ class Config:
     """System configuration with environment variable support"""
     
     # API Configuration - loaded from .env file
-    ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
     
     # Agent Parameters
-    PERCEPTION_MODEL = "claude-sonnet-4-20250514"
-    PLANNING_MODEL = "claude-sonnet-4-20250514"
+    PERCEPTION_MODEL = "gemini-2.5-flash"
+    PLANNING_MODEL = "gemini-2.5-flash"
     
     # Memory Settings
     MEMORY_DB_PATH = "./data/chroma_db"
@@ -42,8 +42,8 @@ class Config:
     @classmethod
     def validate(cls):
         """Validate that required configuration is set"""
-        if not cls.ANTHROPIC_API_KEY:
+        if not cls.GEMINI_API_KEY:
             raise ValueError(
-                "ANTHROPIC_API_KEY not set. Please create a .env file with your API key."
+                "GEMINI_API_KEY not set. Please create a .env file with your API key."
             )
         return True

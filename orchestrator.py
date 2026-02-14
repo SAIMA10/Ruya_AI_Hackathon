@@ -3,7 +3,6 @@ from agents.perception_agent import PerceptionAgent
 from agents.memory_agent import MemoryAgent
 from agents.planning_agent import PlanningAgent
 from agents.evaluation_agent import EvaluationAgent
-from agents.meta_learning_agent import MetaLearningAgent
 from config import Config
 import os
 
@@ -19,20 +18,16 @@ class MultiAgentOrchestrator:
         os.makedirs(self.config.MEMORY_DB_PATH, exist_ok=True)
         
         # Initialize all agents
-        self.perception_agent = PerceptionAgent(self.config.ANTHROPIC_API_KEY)
+        self.perception_agent = PerceptionAgent(self.config.GEMINI_API_KEY)
         self.memory_agent = MemoryAgent(
             self.config.MEMORY_DB_PATH,
             self.config.MEMORY_COLLECTION
         )
         self.planning_agent = PlanningAgent(
-            self.config.ANTHROPIC_API_KEY,
+            self.config.GEMINI_API_KEY,
             './data/knowledge_base.json'
         )
-        self.evaluation_agent = EvaluationAgent(self.config.ANTHROPIC_API_KEY)
-        self.meta_learning_agent = MetaLearningAgent(
-            learning_rate=self.config.LEARNING_RATE,
-            exploration_rate=self.config.EXPLORATION_RATE
-        )
+        self.evaluation_agent = EvaluationAgent(self.config.GEMINI_API_KEY)
         
         self.conversation_state = {}
     
@@ -74,17 +69,6 @@ class MultiAgentOrchestrator:
         print(f"   Retrieved {len(relevant_history)} relevant past interactions")
         print(f"   Student skill level: {student_profile.get('skill_levels', {})}")
         
-        # STEP 3: META-LEARNING RECOMMENDATION
-        print("\n🎯 Meta-Learning Agent: Analyzing learning trajectory...")
-        trajectory = self.meta_learning_agent.analyze_learning_trajectory(student_profile)
-        print(f"   Learning trend: {trajectory['trend']}")
-        print(f"   Recommendation: {trajectory['recommendation']}")
-        
-        meta_recommendation = self.meta_learning_agent.recommend_next_action(
-            student_profile,
-            perception_data
-        )
-        print(f"   Suggested action: {meta_recommendation['recommended_action']}")
         
         # STEP 4: PLANNING
         print("\n📋 Planning Agent: Creating learning plan...")
@@ -163,17 +147,7 @@ class MultiAgentOrchestrator:
             './data/student_profiles.json'
         )
         print(f"   Interaction stored: {interaction_id}")
-        
-        # STEP 7: META-LEARNING UPDATE
-        if learning_signal:
-            print("\n🔄 Meta-Learning Agent: Updating strategy...")
-            updated_params = self.meta_learning_agent.update_strategy(
-                action_plan,
-                learning_signal
-            )
-            print(f"   Strategy updated. New parameters:")
-            for key, value in updated_params.items():
-                print(f"      {key}: {value:.3f}")
+    
         
         # Store conversation state for next turn
         self.conversation_state[student_id] = {
