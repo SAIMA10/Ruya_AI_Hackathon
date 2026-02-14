@@ -1,17 +1,46 @@
 {
   "student_123": {
-    "id": "1",
-    "name": "Saima",
+    "id": "student_123",
+    "name": "Demo IELTS Student",
     "skill_levels": {
-      "python_basics": 0.6,
-      "algorithms": 0.3
+      "ielts_vocabulary": 0.45,
+      "ielts_reading_skills": 0.35
     },
     "learning_style": "visual",
     "interaction_history": [],
     "performance_metrics": {
-      "avg_accuracy": 0.65,
-      "topics_mastered": ["variables"],
-      "topics_struggling": ["loops"]
+      "avg_accuracy": 0.40,
+      "topics_mastered": [],
+      "topics_struggling": ["basic_collocations", "skimming_for_main_idea"]
     }
+  },
+  "student_456": {
+    "id": "student_456",
+    "name": "Advanced IELTS Student",
+    "skill_levels": {
+      "ielts_vocabulary": 0.75,
+      "ielts_reading_skills": 0.70
+    },
+    "learning_style": "analytical",
+    "interaction_history": [
+      {
+        "topic": "ielts_vocabulary",
+        "performance": 0.72,
+        "action": "provide_exercise",
+        "timestamp": "2026-02-10T14:30:00"
+      },
+      {
+        "topic": "ielts_vocabulary",
+        "performance": 0.78,
+        "action": "provide_exercise",
+        "timestamp": "2026-02-11T10:15:00"
+      },
+      {
+        "topic": "ielts_reading_skills",
+        "performance": 0.68,
+        "action": "teach_concept",
+        "timestamp": "2026-02-12T16:45:00"
+      }
+    ]
   }
 }
